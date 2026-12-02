@@ -1,35 +1,35 @@
 import ICowork from "../../interfaces/Cowork/cowork";
 import Card from "../common/Card";
-
-import MaterialSymbolsBookmarksRounded from "~icons/material-symbols/bookmarks-rounded";
+import homeImage from "../../assets/images/home-img.jpg";
 
 type CardProps<T extends ICowork> = {
   cowork: T;
-  className?: string;
+  cardClass?: string;
 };
 
 export default function CoworkCard<T extends ICowork>({
   cowork,
-  className,
+  cardClass,
 }: CardProps<T>) {
   return (
-    <Card className={`min-w-[20rem] flex flex-col p-8 ${className}`}>
-      <div className="flex justify-between">
-        <h2 className="text-xl font-bold">{cowork.name}</h2>
-        <div className="flex gap-x-2">
-          <p>12</p>
-          <MaterialSymbolsBookmarksRounded />
+    <Card className={`${cardClass}`}>
+      <div className="border border-clr-dark-100">
+        <div className="bg-clr-light-50 p-2">
+          <img src={cowork.thumbnailUrl || homeImage} alt={cowork.name} />
         </div>
       </div>
-      <div className="my-4 flex gap-x-4">
-        <p className="text-sm text-clr-grey">{cowork.address}</p>
-        <p className="text-sm text-clr-grey">{cowork.coworkCity?.name}</p>
-      </div>
-      <p className="my-4">{cowork.description}</p>
-      <div className="flex gap-2 flex-wrap">
-        {cowork.coworkTags?.map((tag) => (
-          <div className="border border-clr-accent px-2 py-1 rounded text-clr-accent">{`#${tag.name}`}</div>
-        ))}
+      <div className="absolute top-2/3 p-4 border border-clr-dark-100 bg-clr-light-50">
+        <h2 className="text-3xl font-bold text-clr-secondary-100 underline">
+          {cowork.name}
+        </h2>
+        <div className="my-2">
+          <p className="text-sm text-clr-secondary">{cowork.address}</p>
+        </div>
+        <div className="flex flex-wrap">
+          {cowork.coworkTags?.map((tag) => (
+            <div className="pr-1 py-1 text-xs text-clr-secondary-50">{`#${tag.name}`}</div>
+          ))}
+        </div>
       </div>
     </Card>
   );

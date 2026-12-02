@@ -66,7 +66,7 @@ body {
   }
 
   .toasts-container {
-    @apply flex flex-col-reverse gap-y-3 z-50 fixed top-4 right-4 mt-8;
+    @apply flex flex-col-reverse gap-y-3 z-50 fixed top-4 right-4 mt-14;
   }
   .toast {
     @apply flex items-center bg-clr-light border rounded border-clr-dark p-4 relative overflow-hidden w-80;
@@ -81,7 +81,7 @@ body {
     @apply ml-3 text-clr-dark text-sm font-text font-semibold;
   }
   .toast-progress {
-    @apply absolute bottom-0 left-0 w-full h-1 bg-clr-grey;
+    @apply absolute bottom-0 left-0 h-1 bg-clr-grey;
   }
   .toast-progress-bar {
     @apply h-full animate-progress-bar;
@@ -95,28 +95,28 @@ body {
   }
 
   .btn {
-    @apply px-4 py-2 min-w-32 border-clr-dark border-2 bg-clr-light text-clr-dark;
+    @apply bg-clr-light text-clr-dark hover:bg-clr-dark hover:text-clr-light;
   }
   .btn-disabled {
-    @apply px-4 py-2 min-w-32 border-clr-grey border-2 bg-clr-light text-clr-grey;
+    @apply bg-clr-light text-clr-grey hover:pointer-events-none;
   }
   .btn-primary {
-    @apply px-4 py-2 border-2 border-clr-dark bg-clr-primary text-clr-dark;
+    @apply bg-clr-primary text-clr-dark hover:bg-clr-dark hover:text-clr-primary;
   }
   .btn-secondary {
-    @apply px-4 py-2 border-2 border-clr-dark bg-clr-secondary text-clr-light;
+    @apply bg-clr-secondary text-clr-light hover:bg-clr-light hover:text-clr-secondary;
   }
 
   .btn-accent {
-    @apply px-4 py-2 border-2 border-clr-dark bg-clr-accent text-clr-light;
+    @apply bg-clr-accent text-clr-light hover:bg-clr-light hover:text-clr-accent;
   }
 
   .btn-success {
-    @apply px-4 py-2 min-w-32 border-clr-dark border-2 rounded bg-clr-success text-clr-dark;
+    @apply bg-clr-success text-clr-light hover:bg-clr-light hover:text-clr-success;
   }
 
   .btn-alert {
-    @apply px-4 py-2 min-w-32 border-clr-dark border-2 rounded bg-clr-alert text-clr-dark;
+    @apply bg-clr-alert text-clr-light hover:bg-clr-light hover:text-clr-alert;
   }
 
   .link {
@@ -124,7 +124,7 @@ body {
   }
 
   .card {
-    @apply max-w-52 bg-clr-light border-2 border-clr-dark rounded-md;
+    @apply w-[28rem] flex flex-col relative;
   }
 
   .pagination-container {
@@ -144,17 +144,17 @@ body {
   }
 
   .account-layout {
-    @apply container md:mx-auto h-full flex gap-x-20;
+    @apply h-full flex pt-10;
   }
   .account-sidebar {
-    @apply w-1/6 min-w-64 pt-2;
+    @apply min-w-48;
   }
   .account-content {
-    @apply w-4/6 py-8;
+    @apply w-3/4 pb-8 ml-10;
   }
 
   .table {
-    @apply table-auto border-collapse w-full;
+    @apply table-auto border-collapse;
   }
   .table thead th svg {
     @apply inline;

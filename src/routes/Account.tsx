@@ -10,7 +10,7 @@ type Props = {
 
 export default function Account({ authUser }: Props) {
   const [activeComponent, setActiveComponent] = useState<React.ReactNode>(
-    <Dashboard authUser={authUser} />
+    <Dashboard authUser={authUser} />,
   );
 
   if (!authUser) {

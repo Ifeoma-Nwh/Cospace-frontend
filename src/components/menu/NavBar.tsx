@@ -36,7 +36,7 @@ export default function NavBar({ classes }: Props) {
               onMouseLeave={handleMouseLeave}
             >
               <li key={key} className="flex relative">
-                <span className="font-text font-semibold text-lg">
+                <span className="font-text font-semibold text-lg hover:underline">
                   {menu.name}
                 </span>
                 {isHovered ? (
@@ -52,7 +52,10 @@ export default function NavBar({ classes }: Props) {
             </div>
           ) : (
             <li key={key}>
-              <Link to={menu.path} className="font-text font-semibold text-lg">
+              <Link
+                to={menu.path}
+                className="font-text font-semibold text-lg hover:underline"
+              >
                 {menu.name}
               </Link>
             </li>

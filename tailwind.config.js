@@ -13,11 +13,31 @@ export default {
         text: ["Amiko", "sans-serif"], // 400, 600, 700
       },
       colors: {
-        "clr-dark": "var(--text)",
-        "clr-light": "var(--background)",
-        "clr-primary": "var(--primary)",
-        "clr-secondary": "var(--secondary)",
-        "clr-accent": "var(--accent)",
+        "clr-dark": {
+          50: "var(--text-50)",
+          DEFAULT: "var(--text)",
+          100: "var(--text-100)",
+        },
+        "clr-light": {
+          50: "var(--background-50)",
+          DEFAULT: "var(--background)",
+          100: "var(--background-100)",
+        },
+        "clr-primary": {
+          50: "var(--primary-50)",
+          DEFAULT: "var(--primary)",
+          100: "var(--primary-100)",
+        },
+        "clr-secondary": {
+          50: "var(--secondary-50)",
+          DEFAULT: "var(--secondary)",
+          100: "var(--secondary-100)",
+        },
+        "clr-accent": {
+          50: "var(--accent-50)",
+          DEFAULT: "var(--accent)",
+          100: "var(--accent-100)",
+        },
         "clr-alert": "var(--alert)",
         "clr-warning": "var(--warning)",
         "clr-success": "var(--success)",

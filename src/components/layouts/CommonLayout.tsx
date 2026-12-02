@@ -6,7 +6,7 @@ export default function CommonLayout() {
   return (
     <div className="container">
       <Header />
-      <main>
+      <main className="min-h-[90vh]">
         <Outlet />
       </main>
       <Footer />
