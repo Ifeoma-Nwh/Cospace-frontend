@@ -1,6 +1,7 @@
 const URL_API = "http://localhost:3333/api";
 
 export default async function api(url: string, method: string, body = {}) {
+  //! Remove the token from localStorage
   const token = localStorage.getItem("token");
   console.log("🚀 ~ token:", token);
 
