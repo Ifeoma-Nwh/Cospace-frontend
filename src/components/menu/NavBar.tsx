@@ -26,7 +26,7 @@ export default function NavBar({ classes }: Props) {
 
   return (
     <nav className={`${classes}`}>
-      <ul className="flex gap-x-8 items-center">
+      <ul className="flex justify-between">
         {dropdownMenu.map((menu, key) =>
           menu.name === "Cities" ? (
             <div
@@ -36,7 +36,7 @@ export default function NavBar({ classes }: Props) {
               onMouseLeave={handleMouseLeave}
             >
               <li key={key} className="flex relative">
-                <span className="font-text font-semibold text-lg">
+                <span className="font-text font-semibold text-lg hover:underline">
                   {menu.name}
                 </span>
                 {isHovered ? (
@@ -52,11 +52,14 @@ export default function NavBar({ classes }: Props) {
             </div>
           ) : (
             <li key={key}>
-              <Link to={menu.path} className="font-text font-semibold text-lg">
+              <Link
+                to={menu.path}
+                className="font-text font-semibold text-lg hover:underline"
+              >
                 {menu.name}
               </Link>
             </li>
-          )
+          ),
         )}
       </ul>
     </nav>

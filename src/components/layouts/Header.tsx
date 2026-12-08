@@ -8,18 +8,20 @@ export default function Header() {
   const authUser = authContext?.state.authUser;
 
   return (
-    <header className=" sticky z-50 top-0 border-b-2 border-b-clr-black bg-clr-white">
-      <div className="py-4 px-8 flex justify-between">
-        <div className="w-1/2 flex items-center justify-between">
-          <div className="flex bg-clr-black py-2 px-4 rounded-full">
+    <header className="pt-5 sticky z-10 top-0 bg-clr-light">
+      <div
+        className={`flex border border-clr-dark ${authUser ? "justify-between" : ""}`}
+      >
+        <div className="w-2/3 flex justify-between items-center">
+          <div className="w-1/4 bg-clr-accent border-r border-clr-dark">
             <Link
               to="/"
-              className="font-headline text-2xl uppercase text-clr-white"
+              className="w-full flex justify-center items-center px-4 py-2 font-headline text-2xl uppercase text-clr-light"
             >
               Co'Space
             </Link>
           </div>
-          <NavBar />
+          <NavBar classes="w-2/3 pr-16" />
         </div>
         <AuthBar authUser={authUser} />
       </div>

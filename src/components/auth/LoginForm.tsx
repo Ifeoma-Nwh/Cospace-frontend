@@ -32,7 +32,7 @@ export default function LoginForm() {
             toast?.error(error[0].message);
           }
         },
-      }
+      },
     );
   };
 
@@ -67,7 +67,7 @@ export default function LoginForm() {
           />
           <Button
             type="submit"
-            className="btn-secondary"
+            className="btn-secondary px-4 py-2 hover:border hover:border-clr-dark"
             disabled={mutation.isPending}
           >
             Se connecter

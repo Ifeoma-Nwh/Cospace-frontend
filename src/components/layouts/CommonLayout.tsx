@@ -4,9 +4,9 @@ import Footer from "./Footer";
 
 export default function CommonLayout() {
   return (
-    <div className="w-full">
+    <div className="container">
       <Header />
-      <main>
+      <main className="min-h-[90vh]">
         <Outlet />
       </main>
       <Footer />

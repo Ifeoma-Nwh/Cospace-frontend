@@ -14,22 +14,26 @@ export default function AuthBar({ authUser }: Props) {
 
   if (!authUser) {
     return (
-      <div className="flex justify-between mt-1 w-1/5">
-        <Modal label="Log in" btnClass="link" modalBgColor="bg-clr-white">
-          <LoginForm />
-        </Modal>
+      <div className="flex w-1/3">
         <Modal
-          label="Get started"
-          btnClass="btn-primary"
-          modalBgColor="bg-clr-white"
+          label="Sign up"
+          btnClass="btn w-full border-x border-clr-dark"
+          modalBgColor="bg-clr-light"
         >
           <RegisterForm />
+        </Modal>
+        <Modal
+          label="Log in"
+          btnClass="btn-secondary w-full"
+          modalBgColor="bg-clr-light"
+        >
+          <LoginForm />
         </Modal>
       </div>
     );
   }
   return (
-    <div className="flex gap-x-4 justify-between items-center">
+    <div className="flex gap-x-4 justify-between items-center pr-4">
       <Avatar authUser={authUser} />
       <Logout />
     </div>
