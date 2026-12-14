@@ -12,6 +12,7 @@ import Form from "../form/Form";
 import Input from "../form/Input";
 
 import MaterialSymbolsArrowBackRounded from "~icons/material-symbols/arrow-back-rounded";
+import { assetUrl } from "../../api/api";
 
 type Props = {
   coworkId: number;
@@ -244,7 +245,7 @@ export default function EditCowork({ coworkId, onBack }: Props) {
             onChange={handleFileChange}
           />
           <div className="w-1/2 h-80 mb-4 border-2 border-clr-dark">
-            {thumbnailUrl && <img src={thumbnailUrl} alt="Preview" />}
+            {thumbnailUrl && <img src={assetUrl(thumbnailUrl)} alt="Preview" />}
           </div>
           <Input
             name="websiteUrl"

@@ -1,6 +1,7 @@
 import ICowork from "../../interfaces/Cowork/cowork";
 import Card from "../common/Card";
 import homeImage from "../../assets/images/home-img.jpg";
+import { assetUrl } from "../../api/api";
 
 type CardProps<T extends ICowork> = {
   cowork: T;
@@ -15,7 +16,12 @@ export default function CoworkCard<T extends ICowork>({
     <Card className={`${cardClass}`}>
       <div className="border border-clr-dark-100">
         <div className="bg-clr-light-50 p-2">
-          <img src={cowork.thumbnailUrl || homeImage} alt={cowork.name} />
+          <img
+            src={
+              cowork.thumbnailUrl ? assetUrl(cowork.thumbnailUrl) : homeImage
+            }
+            alt={cowork.name}
+          />
         </div>
       </div>
       <div className="absolute top-2/3 p-4 border border-clr-dark-100 bg-clr-light-50">

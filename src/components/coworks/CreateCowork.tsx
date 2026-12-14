@@ -12,10 +12,13 @@ import Form from "../form/Form";
 import Input from "../form/Input";
 
 import MaterialSymbolsArrowBackRounded from "~icons/material-symbols/arrow-back-rounded";
+import { assetUrl } from "../../api/api";
 
 type Props = {
   onBack: () => void;
 };
+
+//TODO: add formData to send the image to the backend and save it in the public folder, then save the path in the database
 
 export default function CreateCowork({ onBack }: Props) {
   const authContext = useAuthContext();
@@ -227,7 +230,7 @@ export default function CreateCowork({ onBack }: Props) {
             onChange={handleFileChange}
           />
           <div className="w-1/2 h-80 mb-4 border-2 border-clr-dark">
-            {thumbnailUrl && <img src={thumbnailUrl} alt="Preview" />}
+            {thumbnailUrl && <img src={assetUrl(thumbnailUrl)} alt="Preview" />}
           </div>
           <Input
             name="websiteUrl"

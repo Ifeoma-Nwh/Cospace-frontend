@@ -1,4 +1,4 @@
-const URL_API = "http://localhost:3333/api";
+const URL_API = import.meta.env.API_URL || "http://localhost:3333/api";
 
 export default async function api(url: string, method: string, body = {}) {
   //! Remove the token from localStorage
@@ -25,4 +25,10 @@ export default async function api(url: string, method: string, body = {}) {
   const data = await response.json();
 
   return data;
+}
+
+export function assetUrl(path: string) {
+  return path.startsWith("blob:") || path.startsWith("http")
+    ? path
+    : `${URL_API}${path}`;
 }
